@@ -1,13 +1,38 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+/**
+ * Index Page - Main entry point for Market Sentiment Dashboard
+ * 
+ * This page initializes the dashboard with mock data and provides
+ * integration points for real API endpoints.
+ * 
+ * For production deployment:
+ * 1. Replace mockData with real API endpoints
+ * 2. Implement authentication if required
+ * 3. Add error boundaries and monitoring
+ * 4. Configure analytics tracking
+ */
+
+import { Dashboard } from '../components/Dashboard';
 
 const Index = () => {
+  // Example API endpoints configuration for production
+  const apiEndpoints = {
+    // fetchInstrumentData: '/api/instruments/{symbol}',
+    // fetchSentimentData: '/api/sentiment/{symbol}',
+    // fetchNewsData: '/api/news/{symbol}',
+    // fetchSocialData: '/api/social/{symbol}',
+    // fetchEconomicData: '/api/economic-events'
+  };
+
+  const handleDataUpdate = (data: any) => {
+    // Handle data updates for analytics, caching, etc.
+    console.log('Dashboard data updated:', data);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <Dashboard 
+      apiEndpoints={apiEndpoints}
+      onDataUpdate={handleDataUpdate}
+    />
   );
 };
 
